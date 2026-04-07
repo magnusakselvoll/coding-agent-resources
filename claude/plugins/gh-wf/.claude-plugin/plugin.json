@@ -1,0 +1,11 @@
+{
+    "name": "gh-wf",
+    "description": "Support for working with the GitHub Workflow",
+    "version": "1.0.0",
+    "author": {
+        "name": "Magnus Akselvoll",
+        "url": "https://github.com/magnusakselvoll"
+    },
+    "repository": "https://github.com/magnusakselvoll/coding-agent-resources",
+    "license": "MIT"
+}
