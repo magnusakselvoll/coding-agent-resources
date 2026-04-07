@@ -1,0 +1,5 @@
+# Version control
+.git/
+
+# Dependencies (future-proofing)
+node_modules/
