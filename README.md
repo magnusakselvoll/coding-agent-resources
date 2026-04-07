@@ -1,0 +1,50 @@
+# Coding Agent Resources
+
+Shared resources (skills, agents, documents) for AI coding assistants. Designed primarily for [Claude Code](https://claude.ai/code) with compatibility for GitHub Copilot and other harnesses.
+
+## Directory Structure
+
+| Directory | Contents                                               |
+|-----------|--------------------------------------------------------|
+| `skills/` | Reusable skill definitions — prompts, procedures, rules |
+| `agents/` | Agent configuration files — roles, personas, skill sets |
+| `docs/`   | Reference documents and guides                         |
+
+## Usage
+
+### Using a skill from another repo
+
+**Claude Code**: Add the skill content to your project's `CLAUDE.md`, or reference it via `customInstructions` in `.claude/settings.json`.
+
+**GitHub Copilot**: Include relevant instructions in `.github/copilot-instructions.md`.
+
+**Other harnesses**: Copy the skill content into your project's agent configuration.
+
+### Referencing skills by URL
+
+Raw GitHub URLs can be used to fetch skills directly:
+
+```text
+https://raw.githubusercontent.com/magnusakselvoll/coding-agent-resources/main/skills/<skill-name>.md
+```
+
+## Resource Format
+
+All resources follow the format defined in [SPEC.md](SPEC.md):
+
+- Markdown files with YAML front matter metadata
+- `kebab-case.md` filenames
+- Compatibility metadata indicating supported harnesses (`claude-code`, `copilot`, `generic`)
+
+## Contributing
+
+1. Create an issue describing the resource you want to add or change
+2. Create a feature branch: `<issue-number>-<short-description>`
+3. Follow the format standards in [SPEC.md](SPEC.md)
+4. Submit a PR referencing the issue with `Closes #<number>`
+
+See [CLAUDE.md](CLAUDE.md) for detailed workflow instructions used by AI agents working on this repo.
+
+## License
+
+[MIT](LICENSE)
