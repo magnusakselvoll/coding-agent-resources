@@ -11,8 +11,11 @@ This repository contains shared resources (skills, agents, documents) for AI cod
 
 ## Directory Structure
 
-- `skills/` — Reusable skill definitions
-- `agents/` — Agent configuration files
+Resources are organized by harness:
+
+- `claude/skills/` — Claude Code skill definitions
+- `claude/agents/` — Claude Code agent configurations
+- `plugins/` — Plugins usable across harnesses
 - `docs/` — Reference documents and guides
 
 ## Workflow

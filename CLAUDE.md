@@ -45,7 +45,7 @@ Always use GitHub Flow when working on issues:
 When the user asks to use a worktree or work on multiple issues in parallel:
 
 - Create a worktree: `git worktree add .claude/worktrees/3-add-code-review-skill -b 3-add-code-review-skill`
-- All file reads/edits/writes must use the full worktree path, e.g. `.claude/worktrees/<branch-name>/skills/...`
+- All file reads/edits/writes must use the full worktree path, e.g. `.claude/worktrees/<branch-name>/claude/skills/...`
 - Run all git commands in the worktree using `-C`: `git -C .claude/worktrees/<branch-name> <command>`
 - Do NOT use `cd .claude/worktrees/<branch-name> && git ...` — compound `cd` + `git` commands require special approval
 - Cleanup: `git -C <repo-root> worktree remove .claude/worktrees/<branch-name>` then `git -C <repo-root> branch -d <branch-name>`
@@ -68,9 +68,11 @@ npx markdownlint-cli2 "**/*.md"    # Lint all Markdown files
 
 See [SPEC.md](SPEC.md) for the authoritative resource format specification, including:
 
-- Skill file structure and metadata
-- Agent file structure and metadata
-- Document organization
+- Directory structure (resources organized by harness under `claude/`, cross-harness resources in `plugins/`)
+- Skill file structure and metadata (`claude/skills/`)
+- Agent file structure and metadata (`claude/agents/`)
+- Plugin structure and metadata (`plugins/`)
+- Document organization (`docs/`)
 - Naming conventions (`kebab-case.md`)
 - Compatibility considerations for different harnesses (`claude-code`, `copilot`, `generic`)
 

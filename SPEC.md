@@ -4,17 +4,21 @@ This document defines the format standards for resources in this repository. It 
 
 ## Overview
 
-This repository contains shared resources for coding agents — skills, agent configurations, and reference documents. Resources are designed primarily for Claude Code but should be compatible with GitHub Copilot and other AI coding assistants where possible.
+This repository contains shared resources for coding agents — skills, agent configurations, plugins, and reference documents. Resources are organized by harness. The primary harness is Claude Code, but the structure is designed to accommodate additional harnesses in the future.
 
 ## Directory Structure
 
 ```text
-skills/        # Reusable skill definitions
-agents/        # Agent configuration files
-docs/          # Reference documents and guides
+claude/
+  skills/    # Claude Code skill definitions
+  agents/    # Claude Code agent configurations
+plugins/     # Plugins usable across harnesses
+docs/        # Reference documents and guides
 ```
 
-## Skills (`skills/`)
+Harness-specific resources live under a folder named after the harness (e.g., `claude/`). Cross-harness resources belong in `plugins/` or `docs/`.
+
+## Skills (`claude/skills/`)
 
 ### Skill File Format
 
@@ -47,7 +51,7 @@ Each skill file should contain:
 3. **Instructions**: The actual skill content — prompts, rules, or procedures the agent should follow
 4. **Compatibility** (optional): Notes on which harnesses support this skill and any adaptations needed
 
-## Agents (`agents/`)
+## Agents (`claude/agents/`)
 
 ### Agent File Format
 
@@ -70,8 +74,31 @@ version: 1
 1. **Title** (H1): Agent name
 2. **Role**: Description of the agent's purpose and persona
 3. **Instructions**: System-level instructions for the agent
-4. **Skills**: List of skills from `skills/` that the agent should use (by filename, without extension)
+4. **Skills**: List of skills from `claude/skills/` that the agent should use (by filename, without extension)
 5. **Constraints**: Boundaries and limitations
+
+## Plugins (`plugins/`)
+
+### Plugin File Format
+
+- Each plugin is a single Markdown file (`.md`)
+- Filename: `kebab-case.md`
+- Plugins that require supporting files use a directory with the same kebab-case name containing an `index.md` entry point
+
+### Plugin Metadata
+
+```yaml
+---
+name: plugin-name
+description: Brief one-line description
+harness: [claude-code, copilot, generic]
+version: 1
+---
+```
+
+### Plugin Purpose
+
+Plugins are reusable components designed to work across multiple harnesses. Unlike harness-specific skills, plugins should be written in portable Markdown without relying on harness-specific features.
 
 ## Documents (`docs/`)
 
@@ -83,16 +110,17 @@ version: 1
 
 ### Document Purpose
 
-Reference material that skills and agents can point to. Not executable instructions — knowledge and context only.
+Reference material that skills, agents, and plugins can point to. Not executable instructions — knowledge and context only.
 
 ## Naming Conventions
 
-| Item           | Convention    | Example          |
-|----------------|---------------|------------------|
-| Skill files    | `kebab-case.md` | `code-review.md` |
-| Agent files    | `kebab-case.md` | `pr-planner.md`  |
-| Document files | `kebab-case.md` | `git-workflow.md` |
-| Directories    | `kebab-case`  | `docs/patterns/` |
+| Item           | Convention      | Example                    |
+|----------------|-----------------|----------------------------|
+| Skill files    | `kebab-case.md` | `claude/skills/code-review.md` |
+| Agent files    | `kebab-case.md` | `claude/agents/pr-planner.md`  |
+| Plugin files   | `kebab-case.md` | `plugins/git-helper.md`    |
+| Document files | `kebab-case.md` | `docs/git-workflow.md`     |
+| Directories    | `kebab-case`    | `docs/patterns/`           |
 
 ## Compatibility Considerations
 

@@ -1,14 +1,17 @@
 # Coding Agent Resources
 
-Shared resources (skills, agents, documents) for AI coding assistants. Designed primarily for [Claude Code](https://claude.ai/code) with compatibility for GitHub Copilot and other harnesses.
+Shared resources (skills, agents, plugins, and documents) for AI coding assistants. Designed primarily for [Claude Code](https://claude.ai/code) with compatibility for GitHub Copilot and other harnesses.
 
 ## Directory Structure
 
-| Directory | Contents                                               |
-|-----------|--------------------------------------------------------|
-| `skills/` | Reusable skill definitions — prompts, procedures, rules |
-| `agents/` | Agent configuration files — roles, personas, skill sets |
-| `docs/`   | Reference documents and guides                         |
+Resources are organized by harness:
+
+| Directory        | Contents                                                  |
+|------------------|-----------------------------------------------------------|
+| `claude/skills/` | Claude Code skill definitions — prompts, procedures, rules |
+| `claude/agents/` | Claude Code agent configurations — roles, personas        |
+| `plugins/`       | Plugins usable across harnesses                           |
+| `docs/`          | Reference documents and guides                            |
 
 ## Usage
 
@@ -20,12 +23,12 @@ Shared resources (skills, agents, documents) for AI coding assistants. Designed 
 
 **Other harnesses**: Copy the skill content into your project's agent configuration.
 
-### Referencing skills by URL
+### Referencing resources by URL
 
-Raw GitHub URLs can be used to fetch skills directly:
+Raw GitHub URLs can be used to fetch resources directly:
 
 ```text
-https://raw.githubusercontent.com/magnusakselvoll/coding-agent-resources/main/skills/<skill-name>.md
+https://raw.githubusercontent.com/magnusakselvoll/coding-agent-resources/main/claude/skills/<skill-name>.md
 ```
 
 ## Resource Format
