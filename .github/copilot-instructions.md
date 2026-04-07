@@ -15,7 +15,7 @@ Resources are organized by harness:
 
 - `claude/skills/` — Claude Code skill definitions
 - `claude/agents/` — Claude Code agent configurations
-- `plugins/` — Plugins usable across harnesses
+- `claude/plugins/` — Claude Code plugins
 - `docs/` — Reference documents and guides
 
 ## Workflow

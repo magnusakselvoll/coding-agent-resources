@@ -8,10 +8,10 @@ Resources are organized by harness:
 
 | Directory        | Contents                                                  |
 |------------------|-----------------------------------------------------------|
-| `claude/skills/` | Claude Code skill definitions — prompts, procedures, rules |
-| `claude/agents/` | Claude Code agent configurations — roles, personas        |
-| `plugins/`       | Plugins usable across harnesses                           |
-| `docs/`          | Reference documents and guides                            |
+| `claude/skills/`   | Claude Code skill definitions — prompts, procedures, rules |
+| `claude/agents/`   | Claude Code agent configurations — roles, personas        |
+| `claude/plugins/`  | Claude Code plugins                                       |
+| `docs/`            | Reference documents and guides                            |
 
 ## Usage
 

@@ -12,11 +12,11 @@ This repository contains shared resources for coding agents — skills, agent co
 claude/
   skills/    # Claude Code skill definitions
   agents/    # Claude Code agent configurations
-plugins/     # Plugins usable across harnesses
+  plugins/   # Claude Code plugins
 docs/        # Reference documents and guides
 ```
 
-Harness-specific resources live under a folder named after the harness (e.g., `claude/`). Cross-harness resources belong in `plugins/` or `docs/`.
+Harness-specific resources live under a folder named after the harness (e.g., `claude/`). Cross-harness reference material belongs in `docs/`.
 
 ## Skills (`claude/skills/`)
 
@@ -77,7 +77,7 @@ version: 1
 4. **Skills**: List of skills from `claude/skills/` that the agent should use (by filename, without extension)
 5. **Constraints**: Boundaries and limitations
 
-## Plugins (`plugins/`)
+## Plugins (`claude/plugins/`)
 
 ### Plugin File Format
 
@@ -118,7 +118,7 @@ Reference material that skills, agents, and plugins can point to. Not executable
 |----------------|-----------------|----------------------------|
 | Skill files    | `kebab-case.md` | `claude/skills/code-review.md` |
 | Agent files    | `kebab-case.md` | `claude/agents/pr-planner.md`  |
-| Plugin files   | `kebab-case.md` | `plugins/git-helper.md`    |
+| Plugin files   | `kebab-case.md` | `claude/plugins/git-helper.md` |
 | Document files | `kebab-case.md` | `docs/git-workflow.md`     |
 | Directories    | `kebab-case`    | `docs/patterns/`           |
 
