@@ -68,13 +68,13 @@ npx markdownlint-cli2 "**/*.md"    # Lint all Markdown files
 
 See [SPEC.md](SPEC.md) for the authoritative resource format specification, including:
 
-- Directory structure (resources organized by harness under `claude/`, cross-harness resources in `plugins/`)
+- Directory structure (all resources organized under `claude/` by harness, reference material in `docs/`)
 - Skill file structure and metadata (`claude/skills/`)
 - Agent file structure and metadata (`claude/agents/`)
-- Plugin structure and metadata (`plugins/`)
+- Plugin structure and metadata (`claude/plugins/`)
 - Document organization (`docs/`)
 - Naming conventions (`kebab-case.md`)
-- Compatibility considerations for different harnesses (`claude-code`, `copilot`, `generic`)
+- Compatibility considerations for different harnesses (`claude`, `copilot`, `generic`)
 
 ## Reference
 

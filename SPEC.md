@@ -20,122 +20,31 @@ Harness-specific resources live under a folder named after the harness (e.g., `c
 
 ## Skills (`claude/skills/`)
 
-### Skill File Format
+Claude Code skills are reusable instruction sets that can be invoked by name. See the [Claude Code skills documentation](https://code.claude.com/docs/en/skills) for how to create and structure skill files.
 
-- Each skill is a single Markdown file (`.md`)
-- Filename: `kebab-case.md` (e.g., `code-review.md`, `commit-message.md`)
-- Skills that require supporting files use a directory with the same kebab-case name containing an `index.md` entry point
-
-### Skill Metadata
-
-Use a YAML front matter block at the top of each skill file:
-
-```yaml
----
-name: skill-name
-description: Brief one-line description
-harness: [claude-code, copilot, generic]
-version: 1
----
-```
-
-- `harness`: List of compatible harnesses. Use `generic` for harness-agnostic skills.
-- `version`: Integer version; increment on breaking changes to the skill's interface.
-
-### Skill Structure
-
-Each skill file should contain:
-
-1. **Title** (H1): Human-readable skill name
-2. **Description**: One-paragraph summary of what the skill does
-3. **Instructions**: The actual skill content — prompts, rules, or procedures the agent should follow
-4. **Compatibility** (optional): Notes on which harnesses support this skill and any adaptations needed
+Use `kebab-case.md` filenames (e.g., `code-review.md`).
 
 ## Agents (`claude/agents/`)
 
-### Agent File Format
+Claude Code agents are specialized sub-agents with defined roles and instructions. See the [Claude Code documentation](https://code.claude.com/docs/en/) for how to create agent configurations.
 
-- Each agent configuration is a single Markdown file (`.md`)
-- Filename: `kebab-case.md` (e.g., `code-reviewer.md`, `pr-planner.md`)
-
-### Agent Metadata
-
-```yaml
----
-name: agent-name
-description: Brief one-line description
-skills: [skill-a, skill-b]
-version: 1
----
-```
-
-### Agent Structure
-
-1. **Title** (H1): Agent name
-2. **Role**: Description of the agent's purpose and persona
-3. **Instructions**: System-level instructions for the agent
-4. **Skills**: List of skills from `claude/skills/` that the agent should use (by filename, without extension)
-5. **Constraints**: Boundaries and limitations
+Use `kebab-case.md` filenames (e.g., `pr-planner.md`).
 
 ## Plugins (`claude/plugins/`)
 
-### Plugin File Format
+Claude Code plugins extend Claude Code's capabilities. See the [Claude Code documentation](https://code.claude.com/docs/en/) for how to create plugins.
 
-- Each plugin is a single Markdown file (`.md`)
-- Filename: `kebab-case.md`
-- Plugins that require supporting files use a directory with the same kebab-case name containing an `index.md` entry point
-
-### Plugin Metadata
-
-```yaml
----
-name: plugin-name
-description: Brief one-line description
-harness: [claude-code, copilot, generic]
-version: 1
----
-```
-
-### Plugin Purpose
-
-Plugins are reusable components designed to work across multiple harnesses. Unlike harness-specific skills, plugins should be written in portable Markdown without relying on harness-specific features.
+Use `kebab-case.md` filenames (e.g., `git-helper.md`).
 
 ## Documents (`docs/`)
 
-### Document File Format
-
-- Markdown files (`.md`)
-- Filename: `kebab-case.md`
-- Subdirectories allowed for grouping related documents (e.g., `docs/patterns/`, `docs/guides/`)
-
-### Document Purpose
-
-Reference material that skills, agents, and plugins can point to. Not executable instructions — knowledge and context only.
+Reference material useful for coding agents — Markdown files, PDFs downloaded from external sources, guides, or any other format. No file format restrictions. Subdirectories allowed for grouping related content (e.g., `docs/patterns/`, `docs/guides/`).
 
 ## Naming Conventions
 
-| Item           | Convention      | Example                    |
-|----------------|-----------------|----------------------------|
-| Skill files    | `kebab-case.md` | `claude/skills/code-review.md` |
-| Agent files    | `kebab-case.md` | `claude/agents/pr-planner.md`  |
-| Plugin files   | `kebab-case.md` | `claude/plugins/git-helper.md` |
-| Document files | `kebab-case.md` | `docs/git-workflow.md`     |
-| Directories    | `kebab-case`    | `docs/patterns/`           |
-
-## Compatibility Considerations
-
-### Claude Code
-
-- Skills can be referenced via `customInstructions` in Claude Code settings or loaded as project-level instructions via `CLAUDE.md`
-- Claude Code skills may use Claude-specific features (tool use, subagents); mark these with `harness: [claude-code]`
-
-### GitHub Copilot
-
-- Instructions can be placed in `.github/copilot-instructions.md` or referenced from Copilot Chat
-- Keep skill content self-contained; avoid reliance on Claude-specific tool-use syntax
-
-### Generic / Other Harnesses
-
-- Pure Markdown is the most portable format
-- Avoid harness-specific syntax in the main instruction body; use the Compatibility section for harness-specific notes
-- Mark generic skills with `harness: [generic]`
+| Item         | Convention      | Example                          |
+|--------------|-----------------|----------------------------------|
+| Skill files  | `kebab-case.md` | `claude/skills/code-review.md`   |
+| Agent files  | `kebab-case.md` | `claude/agents/pr-planner.md`    |
+| Plugin files | `kebab-case.md` | `claude/plugins/git-helper.md`   |
+| Directories  | `kebab-case`    | `docs/patterns/`                 |
